@@ -165,9 +165,10 @@ body {
 .app-shell {
   position: relative;
   z-index: 1;
-  max-width: 1220px;
+  width: 100%;
+  max-width: 1680px;
   margin: 0 auto;
-  padding: 24px 22px 44px;
+  padding: 22px clamp(16px, 2.5vw, 36px) 44px;
 }
 
 /* Top Bar */
@@ -506,12 +507,18 @@ body {
 /* Main Dashboard Grid */
 .dashboard {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 18px;
   margin-top: 18px;
+  width: 100%;
+}
+
+.dashboard > * {
+  min-width: 0;
 }
 
 .card {
+  min-width: 0;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
@@ -757,6 +764,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
 }
 
 .hourly-focus {
@@ -787,6 +795,9 @@ body {
   grid-auto-flow: column;
   grid-auto-columns: minmax(62px, 1fr);
   gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   padding-bottom: 4px;
   scrollbar-width: thin;
@@ -911,8 +922,9 @@ body {
 /* Telemetry Bento Grid */
 .telemetry-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+  min-width: 0;
 }
 
 .metric-card {
@@ -1128,7 +1140,7 @@ body {
 
 .activities-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -1182,7 +1194,7 @@ body {
 
 .wear-health-row {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   gap: 14px;
 }
 
@@ -1256,7 +1268,7 @@ body {
 
 .accuracy-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -1332,7 +1344,7 @@ body {
 
 .area-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
